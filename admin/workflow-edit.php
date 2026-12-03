@@ -35,7 +35,7 @@ class Admin_Workflow_Edit {
 		add_action( 'save_post', [ $this, 'save' ] );
 		add_action( 'save_post', [ $this, 'maybe_redirect_to_manual_runner' ], 1000 );
 
-		add_filter( 'wp_insert_post_data', [ $this, 'insert_post_data' ] );
+		add_filter( 'wp_insert_post_data', [ $this, 'insert_post_data' ], 10, 2 );
 		add_filter( 'wp_untrash_post_status', [ $this, 'set_restored_workflow_status' ], 10, 2 );
 	}
 
@@ -464,7 +464,7 @@ class Admin_Workflow_Edit {
 	public function save( $post_id ) {
 		$posted = aw_get_post_var( 'aw_workflow_data' );
 
-		if ( ! is_array( $posted ) || ! current_user_can( 'edit_post', $post_id ) ) {
+		if ( ! is_array( $posted ) || ! $this->is_valid_form_submission( $post_id ) || ! current_user_can( 'edit_post', $post_id ) ) {
 			return;
 		}
 
@@ -593,16 +593,31 @@ class Admin_Workflow_Edit {
 	 * Set post status before post is saved.
 	 *
 	 * @param array $data
+	 * @param array $postarr
 	 * @return array
 	 */
-	public function insert_post_data( $data ) {
+	public function insert_post_data( $data, $postarr = [] ) {
 		$status = Clean::string( aw_request( 'workflow_status' ) );
 
-		if ( $status && 'aw_workflow' === ( $data['post_type'] ?? '' ) ) {
+		if ( $status && 'aw_workflow' === ( $data['post_type'] ?? '' ) && $this->is_valid_form_submission( absint( $postarr['ID'] ?? 0 ) ) ) {
 			$data['post_status'] = $status === 'active' ? 'publish' : 'aw-disabled';
 		}
 
 		return $data;
+	}
+
+	/**
+	 * Check that the request comes from the workflow edit form.
+	 *
+	 * @since 6.9.8
+	 *
+	 * @param int $post_id
+	 * @return bool
+	 */
+	private function is_valid_form_submission( int $post_id ): bool {
+		$nonce = aw_get_post_var( '_wpnonce' );
+
+		return $post_id && is_string( $nonce ) && wp_verify_nonce( sanitize_key( $nonce ), 'update-post_' . $post_id );
 	}
 
 	/**

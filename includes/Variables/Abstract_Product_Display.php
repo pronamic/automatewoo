@@ -65,7 +65,19 @@ abstract class Variable_Abstract_Product_Display extends Variable {
 			unset( $templates['order-table'] );
 		}
 
-		$this->add_parameter_select_field( 'template', __( "Select which template will be used to display the products. The default is 'Product Grid - 2 Column'. For information on creating custom templates please refer to the documentation.", 'automatewoo' ), $templates );
+		$template_description = __( "Select which template will be used to display the products. The default is 'Product Grid - 2 Column'. For information on creating custom templates please refer to the documentation.", 'automatewoo' );
+
+		if ( $this->supports_order_table ) {
+			$template_description .= ' ' . __( "'Product Rows', 'Product Grid - 2 Column' and 'Product Grid - 3 Column' show the total paid for each line, after discounts.", 'automatewoo' );
+
+			if ( isset( $templates['subscription-table'] ) ) {
+				$template_description .= ' ' . __( "'Order Table' and 'Subscription Table' match the WooCommerce order email: line prices before discounts, with the discount shown in the totals.", 'automatewoo' );
+			} else {
+				$template_description .= ' ' . __( "'Order Table' matches the WooCommerce order email: line prices before discounts, with the discount shown in the totals.", 'automatewoo' );
+			}
+		}
+
+		$this->add_parameter_select_field( 'template', $template_description, $templates );
 
 		$this->add_parameter_text_field( 'url_append', __( "Add a string to the end of each product URL. For example, using '#tab-reviews' can link customers directly to the review tab on a product page.", 'automatewoo' ), false );
 

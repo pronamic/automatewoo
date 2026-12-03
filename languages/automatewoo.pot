@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: AutomateWoo 6.9.7\n"
+"Project-Id-Version: AutomateWoo 6.9.8\n"
 "Report-Msgid-Bugs-To: https://woocommerce.com/my-account/contact-support/\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-24T11:11:39+00:00\n"
+"POT-Creation-Date: 2026-12-02T12:22:38+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: automatewoo\n"
@@ -29,7 +29,7 @@ msgstr ""
 #: includes/Actions/Clear_Queued_Events.php:21
 #: includes/Installer.php:267
 #: includes/Privacy.php:17
-#: includes/System_Status_Report.php:57
+#: includes/System_Status_Report.php:61
 #: admin/assets/build/index.js:31
 msgid "AutomateWoo"
 msgstr ""
@@ -1635,7 +1635,7 @@ msgid "Allow occasional background checks for major system issues. If an issue i
 msgstr ""
 
 #: admin/settings-tabs/twilio.php:19
-#: admin/settings-tabs/twilio.php:86
+#: admin/settings-tabs/twilio.php:94
 msgid "Twilio"
 msgstr ""
 
@@ -1658,6 +1658,14 @@ msgstr ""
 
 #: admin/settings-tabs/twilio.php:55
 msgid "Auth Token"
+msgstr ""
+
+#: admin/settings-tabs/twilio.php:61
+msgid "SMS logging"
+msgstr ""
+
+#: admin/settings-tabs/twilio.php:63
+msgid "Log successful SMS messages, including phone numbers and message content, in WooCommerce > Status > Logs. The AUTOMATEWOO_LOG_SENT_SMS constant also enables logging."
 msgstr ""
 
 #: admin/user-tags-export.php:109
@@ -4211,7 +4219,7 @@ msgstr ""
 #. translators: %s How long ago in a human readable format.
 #. translators: %s: human time difference, e.g. "3 hours".
 #: includes/Format.php:149
-#: includes/System_Status_Report.php:34
+#: includes/System_Status_Report.php:38
 #, php-format
 msgid "%s ago"
 msgstr ""
@@ -4227,7 +4235,7 @@ msgid "If your email subscription still needs confirming, we've emailed you a li
 msgstr ""
 
 #: includes/Frontend.php:304
-#: includes/Frontend_Form_Handler.php:213
+#: includes/Frontend_Form_Handler.php:216
 #: includes/Frontend_Form_Handler.php:316
 msgid "Thanks! We've received your request. If your subscription still needs confirming, we've emailed you a link to complete it."
 msgstr ""
@@ -4320,6 +4328,10 @@ msgstr ""
 
 #: includes/Frontend_Form_Handler.php:195
 msgid "Please enter a valid email address."
+msgstr ""
+
+#: includes/Frontend_Form_Handler.php:205
+msgid "We couldn’t save your request right now. Please try again later."
 msgstr ""
 
 #: includes/Frontend_Form_Handler.php:244
@@ -4433,7 +4445,7 @@ msgid "The wp_mail() function returned false."
 msgstr ""
 
 #. translators: %1$s object type, %2$s DB error message and query
-#: includes/Model.php:224
+#: includes/Model.php:247
 #, php-format
 msgid "Could not insert '%1$s' item to database. AutomateWoo tables may not be installed. (%2$s)"
 msgstr ""
@@ -4560,11 +4572,11 @@ msgstr ""
 msgid "Please confirm your subscription"
 msgstr ""
 
-#: includes/Options.php:57
+#: includes/Options.php:58
 msgid "I want to receive updates about products and promotions."
 msgstr ""
 
-#: includes/Options.php:61
+#: includes/Options.php:62
 msgid "You can update these options at any time by clicking the unsubscribe link in the footer of any email you receive from us, or in your account area. By clicking below, you agree that we may process your information in accordance with our [terms] and [privacy_policy]."
 msgstr ""
 
@@ -6332,34 +6344,42 @@ msgstr ""
 msgid "Filter not in use"
 msgstr ""
 
+#: includes/System_Status_Report.php:27
+msgid "Cloudflare detected"
+msgstr ""
+
+#: includes/System_Status_Report.php:28
+msgid "Cloudflare not detected"
+msgstr ""
+
 #. translators: 1: bucket name, 2: scope, 3: human time difference, e.g. "3 hours ago".
-#: includes/System_Status_Report.php:29
+#: includes/System_Status_Report.php:33
 #, php-format
 msgid "%1$s (%2$s), %3$s"
 msgstr ""
 
-#: includes/System_Status_Report.php:39
+#: includes/System_Status_Report.php:43
 msgid "None"
 msgstr ""
 
-#: includes/System_Status_Report.php:44
+#: includes/System_Status_Report.php:48
 msgid "Rate limit client IP"
 msgstr ""
 
-#: includes/System_Status_Report.php:45
-msgid "The address AutomateWoo uses to rate limit sign-ups and email capture. Stores behind a CDN or proxy may need the automatewoo/rate_limiter/client_ip filter, or all visitors share one limit."
-msgstr ""
-
-#: includes/System_Status_Report.php:46
-msgid "Unknown"
-msgstr ""
-
 #: includes/System_Status_Report.php:49
-msgid "Last rate limit"
+msgid "The address AutomateWoo uses to rate limit sign-ups and email capture. Cloudflare is detected when the store’s domain points to it. Stores behind another CDN or proxy may need the automatewoo/rate_limiter/client_ip filter, or all visitors share one limit."
 msgstr ""
 
 #: includes/System_Status_Report.php:50
-msgid "The most recent time a request was refused by a rate limit. If this appears often for real shoppers, the client IP may be wrong. Stores behind a CDN or proxy may need the client IP filter."
+msgid "Unknown"
+msgstr ""
+
+#: includes/System_Status_Report.php:53
+msgid "Last rate limit"
+msgstr ""
+
+#: includes/System_Status_Report.php:54
+msgid "The most recent time a request was refused by a rate limit. If this appears often for real shoppers, the client IP may be wrong. Stores behind another CDN or proxy may need the client IP filter."
 msgstr ""
 
 #: includes/Tools/Abstract.php:55
@@ -7631,11 +7651,23 @@ msgstr ""
 msgid "Select which template will be used to display the products. The default is 'Product Grid - 2 Column'. For information on creating custom templates please refer to the documentation."
 msgstr ""
 
-#: includes/Variables/Abstract_Product_Display.php:70
+#: includes/Variables/Abstract_Product_Display.php:71
+msgid "'Product Rows', 'Product Grid - 2 Column' and 'Product Grid - 3 Column' show the total paid for each line, after discounts."
+msgstr ""
+
+#: includes/Variables/Abstract_Product_Display.php:74
+msgid "'Order Table' and 'Subscription Table' match the WooCommerce order email: line prices before discounts, with the discount shown in the totals."
+msgstr ""
+
+#: includes/Variables/Abstract_Product_Display.php:76
+msgid "'Order Table' matches the WooCommerce order email: line prices before discounts, with the discount shown in the totals."
+msgstr ""
+
+#: includes/Variables/Abstract_Product_Display.php:82
 msgid "Add a string to the end of each product URL. For example, using '#tab-reviews' can link customers directly to the review tab on a product page."
 msgstr ""
 
-#: includes/Variables/Abstract_Product_Display.php:73
+#: includes/Variables/Abstract_Product_Display.php:85
 msgid "Set the maximum number of products that will be displayed."
 msgstr ""
 

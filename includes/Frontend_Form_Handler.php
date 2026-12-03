@@ -199,15 +199,18 @@ class Frontend_Form_Handler {
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified in Frontend_Form_Handler::handle() via wp_verify_nonce() before dispatch.
 		$subscribing = isset( $_POST['subscribe'] );
 
+		// Check the throttle before any lookup so it counts every submission. The
+		// error depends only on the visitor's source, never on the address.
+		if ( self::count_and_check_signup_rate_limit() ) {
+			wc_add_notice( __( 'We couldn’t save your request right now. Please try again later.', 'automatewoo' ), 'error' );
+			return;
+		}
+
 		// Double opt-in path: hold the subscribe pending an emailed confirmation.
-		// Check the throttle first so it counts every submission, not only the
-		// ones that reach the record lookup below.
 		if ( $subscribing && Optin_Confirmation::is_required() ) {
-			if ( ! self::count_and_check_signup_rate_limit() ) {
-				$customer = Customer_Factory::get_by_email( $email );
-				if ( $customer && ! $customer->get_is_subscribed() ) {
-					Optin_Confirmation::start( $customer );
-				}
+			$customer = Customer_Factory::get_by_email( $email );
+			if ( $customer && ! $customer->get_is_subscribed() ) {
+				Optin_Confirmation::start( $customer );
 			}
 
 			wc_add_notice( __( "Thanks! We've received your request. If your subscription still needs confirming, we've emailed you a link to complete it.", 'automatewoo' ) );
@@ -215,27 +218,24 @@ class Frontend_Form_Handler {
 		}
 
 		// Immediate path: an opt-out, or a site with confirmation turned off.
-		// Everything here is gated by the throttle.
-		if ( ! self::count_and_check_signup_rate_limit() ) {
-			$existing = Customer_Factory::get_by_email( $email, false );
+		$existing = Customer_Factory::get_by_email( $email, false );
 
-			if ( ! $existing && ! get_user_by( 'email', $email ) ) {
-				// Only an address with no customer record and no account is written.
-				$customer = Customer_Factory::get_by_email( $email );
+		if ( ! $existing && ! get_user_by( 'email', $email ) ) {
+			// Only an address with no customer record and no account is written.
+			$customer = Customer_Factory::get_by_email( $email );
 
-				if ( $customer ) {
-					// A signup neither starts visitor session tracking nor refreshes
-					// the stored language: a typed email is a claim anyone can make,
-					// and the address may resolve to an account that isn't the
-					// visitor's. The preferences form refreshes the language itself,
-					// behind the conditions the session promotion used to apply.
-					self::update_customer_preferences( $customer, false );
-				}
-			} elseif ( $existing && ! $subscribing ) {
-				// An opt-out invalidates any pending confirmation for an existing
-				// address, without otherwise changing its preferences.
-				Optin_Confirmation::clear_pending( $existing );
+			if ( $customer ) {
+				// A signup neither starts visitor session tracking nor refreshes
+				// the stored language: a typed email is a claim anyone can make,
+				// and the address may resolve to an account that isn't the
+				// visitor's. The preferences form refreshes the language itself,
+				// behind the conditions the session promotion used to apply.
+				self::update_customer_preferences( $customer, false );
 			}
+		} elseif ( $existing && ! $subscribing ) {
+			// An opt-out invalidates any pending confirmation for an existing
+			// address, without otherwise changing its preferences.
+			Optin_Confirmation::clear_pending( $existing );
 		}
 
 		// The confirmation reflects only the visitor's own subscribe choice, never

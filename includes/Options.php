@@ -19,6 +19,7 @@ namespace AutomateWoo;
  * @property bool $email_from_address
  *
  * @property bool $twilio_integration_enabled
+ * @property bool $twilio_log_sent_sms
  * @property string $twilio_from
  * @property string $twilio_auth_id
  * @property string $twilio_auth_token
@@ -69,6 +70,7 @@ class Options extends Options_API {
 			'abandoned_cart_includes_pending_orders'   => 'no',
 
 			'twilio_integration_enabled'               => 'no',
+			'twilio_log_sent_sms'                      => 'no',
 			'active_campaign_integration_enabled'      => false,
 			'campaign_monitor_enabled'                 => false,
 			'mailchimp_integration_enabled'            => false,

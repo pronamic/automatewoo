@@ -1,5 +1,16 @@
 *** AutomateWoo Changelog ***
 
+2026-12-02 - version 6.9.8
+* Add - Add a setting to log successful Twilio SMS messages.
+* Fix - Improved validation when saving workflows.
+* Fix - Count signup and email capture limits per visitor behind Cloudflare.
+* Fix - Count workflow actions correctly in usage tracking when emails contain HTML.
+* Fix - Show workflow field errors and admin notices as plain text.
+* Tweak - Explain in the order and subscription items template help which templates show the price paid after discounts.
+* Tweak - Improve how stored model data and guest languages are read and saved.
+* Tweak - Remove a deprecated jQuery call from the workflow rules screen to prepare for jQuery 4.
+* Tweak - Show errors for throttled signups instead of thank-you messages.
+
 2026-11-24 - version 6.9.7
 * Fix - Page caching turned off on 404 pages and empty search results when the Communication signup page is not set.
 * Update - Bump the minimum required WooCommerce version to 11.2 and the compatibility version to 11.3.

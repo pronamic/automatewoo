@@ -11,5 +11,5 @@
 		'wp-polyfill',
 		'wp-primitives'
 	),
-	'version' => '0d08bf7c855950d08426'
+	'version' => 'b1c5c0b68e9798241bff'
 );

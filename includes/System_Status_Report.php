@@ -23,6 +23,10 @@ class System_Status_Report {
 			? __( 'Filter in use', 'automatewoo' )
 			: __( 'Filter not in use', 'automatewoo' );
 
+		$cloudflare_state = Rate_Limiter::is_site_on_cloudflare()
+			? __( 'Cloudflare detected', 'automatewoo' )
+			: __( 'Cloudflare not detected', 'automatewoo' );
+
 		if ( is_array( $last ) && ! empty( $last['time'] ) ) {
 			$last_text = sprintf(
 				/* translators: 1: bucket name, 2: scope, 3: human time difference, e.g. "3 hours ago". */
@@ -42,12 +46,12 @@ class System_Status_Report {
 		$rows = [
 			[
 				__( 'Rate limit client IP', 'automatewoo' ),
-				__( 'The address AutomateWoo uses to rate limit sign-ups and email capture. Stores behind a CDN or proxy may need the automatewoo/rate_limiter/client_ip filter, or all visitors share one limit.', 'automatewoo' ),
-				( '' !== $ip ? $ip : __( 'Unknown', 'automatewoo' ) ) . ' – ' . $filter_state,
+				__( 'The address AutomateWoo uses to rate limit sign-ups and email capture. Cloudflare is detected when the store’s domain points to it. Stores behind another CDN or proxy may need the automatewoo/rate_limiter/client_ip filter, or all visitors share one limit.', 'automatewoo' ),
+				( '' !== $ip ? $ip : __( 'Unknown', 'automatewoo' ) ) . ' – ' . $cloudflare_state . ' – ' . $filter_state,
 			],
 			[
 				__( 'Last rate limit', 'automatewoo' ),
-				__( 'The most recent time a request was refused by a rate limit. If this appears often for real shoppers, the client IP may be wrong. Stores behind a CDN or proxy may need the client IP filter.', 'automatewoo' ),
+				__( 'The most recent time a request was refused by a rate limit. If this appears often for real shoppers, the client IP may be wrong. Stores behind another CDN or proxy may need the client IP filter.', 'automatewoo' ),
 				$last_text,
 			],
 		];

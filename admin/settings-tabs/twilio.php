@@ -58,6 +58,14 @@ class Settings_Tab_Twilio extends Admin_Settings_Tab_Abstract {
 				'autoload' => false,
 			],
 			[
+				'title'    => __( 'SMS logging', 'automatewoo' ),
+				'id'       => 'automatewoo_twilio_log_sent_sms',
+				'desc'     => __( 'Log successful SMS messages, including phone numbers and message content, in WooCommerce > Status > Logs. The AUTOMATEWOO_LOG_SENT_SMS constant also enables logging.', 'automatewoo' ),
+				'default'  => 'no',
+				'autoload' => false,
+				'type'     => 'checkbox',
+			],
+			[
 				'type' => 'sectionend',
 				'id'   => 'automatewoo_twilio_integration',
 			],

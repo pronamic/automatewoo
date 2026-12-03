@@ -143,9 +143,32 @@ abstract class Model {
 		}
 
 		$value = $this->data[ $key ];
-		$value = maybe_unserialize( $value );
 
-		return $value;
+		// Values set since the last save are not serialized yet.
+		if ( in_array( $key, $this->changed_fields, true ) ) {
+			return $value;
+		}
+
+		return $this->unserialize_stored_value( $value );
+	}
+
+
+	/**
+	 * Unserialize a value in the form it is stored in the database.
+	 *
+	 * @since 6.9.8
+	 *
+	 * @param mixed $value
+	 * @return mixed
+	 */
+	private function unserialize_stored_value( $value ) {
+		if ( ! is_string( $value ) || ! is_serialized( $value ) ) {
+			return $value;
+		}
+
+		// Cart fees are stored as stdClass objects.
+		// phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.PHP.DiscouragedPHPFunctions.serialize_unserialize
+		return @unserialize( trim( $value ), [ 'allowed_classes' => [ 'stdClass' ] ] );
 	}
 
 
@@ -207,12 +230,12 @@ abstract class Model {
 
 			do_action( 'automatewoo/object/update', $this ); // cleans object cache
 		} else {
-			$this->data = array_map( 'maybe_serialize', $this->data );
+			$insert_data = array_map( 'maybe_serialize', $this->data );
 
 			// insert row
 			$wpdb->insert(
 				$this->get_table_name(),
-				$this->data
+				$insert_data
 			);
 
 			if ( $wpdb->insert_id ) {
@@ -234,6 +257,12 @@ abstract class Model {
 
 		// reset changed data
 		// important to reset after cache hooks
+		foreach ( array_unique( $this->changed_fields ) as $key ) {
+			if ( array_key_exists( $key, $this->data ) ) {
+				$this->data[ $key ] = maybe_serialize( $this->data[ $key ] );
+			}
+		}
+
 		$this->changed_fields = [];
 		$this->original_data  = $this->data;
 

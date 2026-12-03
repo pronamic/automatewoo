@@ -361,9 +361,12 @@ jQuery( function ( $ ) {
 					return;
 				}
 				$location.before(
-					'<div class="automatewoo-notice updated fade"><p><strong>' +
-						message +
-						'</strong></p></div>'
+					$(
+						'<div class="automatewoo-notice updated fade"><p><strong></strong></p></div>'
+					)
+						.find( 'strong' )
+						.text( message )
+						.end()
 				);
 			},
 
@@ -372,9 +375,12 @@ jQuery( function ( $ ) {
 					return;
 				}
 				$location.before(
-					'<div class="automatewoo-notice error fade"><p><strong>' +
-						message +
-						'</strong></p></div>'
+					$(
+						'<div class="automatewoo-notice error fade"><p><strong></strong></p></div>'
+					)
+						.find( 'strong' )
+						.text( message )
+						.end()
 				);
 			},
 

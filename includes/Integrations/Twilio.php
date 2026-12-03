@@ -81,7 +81,7 @@ class Integration_Twilio extends Integration {
 
 		$request = $this->request( 'POST', '/Messages.json', $args );
 
-		if ( AUTOMATEWOO_LOG_SENT_SMS && $request->is_successful() ) {
+		if ( ( AUTOMATEWOO_LOG_SENT_SMS || Options::get( 'twilio_log_sent_sms' ) ) && $request->is_successful() ) {
 			Logger::info( 'sent-sms', print_r( $args, true ) ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_print_r -- Intentional serialisation of args for log output.
 		}
 

@@ -114,18 +114,24 @@ class Tracker {
 			AND meta.meta_key = 'actions'";
 
 		// phpcs:disable WordPress.DB.PreparedSQL.NotPrepared
-		$results = Clean::recursive( $this->wpdb->get_col( $sql ) );
+		$results = $this->wpdb->get_col( $sql );
 		// phpcs:enable
 
 		// Process the results into action names.
 		$actions = [];
 		foreach ( $results as $result ) {
-			$data = maybe_unserialize( $result );
+			if ( ! is_serialized( $result ) ) {
+				continue;
+			}
+
+			// phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.PHP.DiscouragedPHPFunctions.serialize_unserialize
+			$data = @unserialize( trim( $result ), [ 'allowed_classes' => false ] );
 			if ( ! is_array( $data ) ) {
 				continue;
 			}
 
-			$counts = array_count_values( wp_list_pluck( $data, 'action_name' ) );
+			$action_names = array_filter( wp_list_pluck( array_filter( $data, 'is_array' ), 'action_name' ), 'is_string' );
+			$counts       = array_count_values( array_map( [ Clean::class, 'string' ], $action_names ) );
 			foreach ( $counts as $action_name => $count ) {
 				if ( ! array_key_exists( $action_name, $actions ) ) {
 					$actions[ $action_name ] = $count;

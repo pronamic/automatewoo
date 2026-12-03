@@ -25,5 +25,5 @@
 		'wp-polyfill',
 		'wp-url'
 	),
-	'version' => '8acd4f857f87f23999ab'
+	'version' => 'cb3cd4c0b4ada60917fe'
 );

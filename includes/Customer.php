@@ -950,7 +950,7 @@ class Customer extends Abstract_Model_With_Meta_Table {
 	 */
 	public function update_language( $language ) {
 
-		if ( ! Language::is_multilingual() || ! $language ) {
+		if ( ! Language::is_multilingual() || ! $language || ! Language::is_active_language( $language ) ) {
 			return;
 		}
 

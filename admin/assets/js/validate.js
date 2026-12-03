@@ -96,9 +96,9 @@
 
 			_.each( errors, function ( error ) {
 				$errors.append(
-					'<div class="automatewoo-field-errors__error">' +
-						error +
-						'</div>'
+					$(
+						'<div class="automatewoo-field-errors__error"></div>'
+					).text( error )
 				);
 			} );
 		},

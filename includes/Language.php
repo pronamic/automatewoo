@@ -52,6 +52,42 @@ class Language {
 
 
 	/**
+	 * Get the language codes configured on the site.
+	 *
+	 * @since 6.9.8
+	 *
+	 * @return string[]
+	 */
+	public static function get_active_languages() {
+		$languages = [];
+
+		if ( Integrations::is_wpml() ) {
+			$active = apply_filters( 'wpml_active_languages', null, [ 'skip_missing' => 0 ] );
+			if ( is_array( $active ) ) {
+				$languages = array_keys( $active );
+			}
+		} elseif ( Integrations::is_polylang() && function_exists( 'pll_languages_list' ) ) {
+			$languages = \pll_languages_list( [ 'fields' => 'slug' ] );
+		}
+
+		return is_array( $languages ) ? array_values( array_filter( $languages, 'is_string' ) ) : [];
+	}
+
+
+	/**
+	 * Check if a language code is configured on the site.
+	 *
+	 * @since 6.9.8
+	 *
+	 * @param string $language
+	 * @return bool
+	 */
+	public static function is_active_language( $language ) {
+		return in_array( $language, self::get_active_languages(), true );
+	}
+
+
+	/**
 	 * Set language back to original
 	 */
 	public static function set_original() {

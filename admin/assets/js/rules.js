@@ -16,7 +16,7 @@
 		const keys = String( $field.data( 'aw-internal-meta-keys' ) || '' )
 			.split( ' ' )
 			.filter( Boolean );
-		const val = $.trim( String( $field.val() || '' ) );
+		const val = String( $field.val() || '' ).trim();
 		const isInternalKey = val && keys.indexOf( val ) !== -1;
 
 		$field

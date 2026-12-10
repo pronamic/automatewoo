@@ -35,7 +35,7 @@ class NumericClause extends AbstractClause {
 	 * @throws InvalidArgumentException When the value is invalid.
 	 */
 	protected function validate_value( $value ) {
-		if ( ! is_float( $value ) && ! is_integer( $value ) ) {
+		if ( ! is_float( $value ) && ! is_int( $value ) ) {
 			throw new InvalidArgumentException();
 		}
 	}

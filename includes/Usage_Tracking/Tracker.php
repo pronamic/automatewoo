@@ -120,7 +120,7 @@ class Tracker {
 		// Process the results into action names.
 		$actions = [];
 		foreach ( $results as $result ) {
-			if ( ! is_serialized( $result ) ) {
+			if ( ! is_string( $result ) || ! is_serialized( $result ) ) {
 				continue;
 			}
 

@@ -1,5 +1,14 @@
 *** AutomateWoo Changelog ***
 
+2026-12-09 - version 6.9.9
+* Dev - Keep Plugin Check and the dev site working with WP-CLI 3.
+* Dev - Update cross-spawn, ws, websocket-driver, http-proxy-middleware and minimatch to patched versions.
+* Dev - Use is_int for PHP 8.6 compatibility.
+* Fix - Outlook-only content in emails no longer shows as text in classic Outlook on WordPress 7.2.
+* Tweak - Remove the unused events cron worker and its one-minute schedule.
+* Tweak - WordPress 7.2 compatibility.
+* Update - Require WordPress 7.1+.
+
 2026-12-02 - version 6.9.8
 * Add - Add a setting to log successful Twilio SMS messages.
 * Fix - Improved validation when saving workflows.

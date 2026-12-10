@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'woocommerce/automatewoo',
-        'pretty_version' => 'dev-release/6.9.8',
-        'version' => 'dev-release/6.9.8',
-        'reference' => '87ee686cb9ffd1433f57faf9a396365a5fa01040',
+        'pretty_version' => 'dev-release/6.9.9',
+        'version' => 'dev-release/6.9.9',
+        'reference' => '1be7c290515f46541aa88140ce4415b6ffc10b73',
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -11,9 +11,9 @@
     ),
     'versions' => array(
         'woocommerce/automatewoo' => array(
-            'pretty_version' => 'dev-release/6.9.8',
-            'version' => 'dev-release/6.9.8',
-            'reference' => '87ee686cb9ffd1433f57faf9a396365a5fa01040',
+            'pretty_version' => 'dev-release/6.9.9',
+            'version' => 'dev-release/6.9.9',
+            'reference' => '1be7c290515f46541aa88140ce4415b6ffc10b73',
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

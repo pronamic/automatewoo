@@ -20,12 +20,21 @@ class Cron {
 	const WEEKLY_WORKER         = 'automatewoo_weekly_worker';
 
 	/**
+	 * Hooks of removed WP Cron workers. Sites updated from older versions may still have them scheduled.
+	 *
+	 * @var string[]
+	 */
+	private const REMOVED_HOOKS = [
+		'automatewoo_midnight', // Runs via Action Scheduler now.
+		'automatewoo_events_worker', // The Events system it ran was removed in 6.0.0.
+	];
+
+	/**
 	 * Map of worker name to schedule slug.
 	 *
 	 * @var array
 	 */
 	public static $workers = [
-		'events'         => 'automatewoo_one_minute',
 		'two_minute'     => 'automatewoo_two_minutes',
 		'five_minute'    => 'automatewoo_five_minutes',
 		'fifteen_minute' => 'automatewoo_fifteen_minutes',
@@ -52,9 +61,9 @@ class Cron {
 
 		add_action( 'admin_init', [ __CLASS__, 'add_events' ] );
 
-		// Un-schedule legacy  WP Cron based 'automatewoo_midnight'
-		// Now this job runs via ActionScheduler
-		wp_unschedule_hook( 'automatewoo_midnight' );
+		foreach ( self::REMOVED_HOOKS as $hook ) {
+			wp_unschedule_hook( $hook );
+		}
 
 		register_deactivation_hook( AUTOMATEWOO_FILE, [ __CLASS__, 'remove_events' ] );
 	}
@@ -69,7 +78,9 @@ class Cron {
 		foreach ( self::$workers as $worker => $schedule ) {
 			wp_unschedule_hook( 'automatewoo_' . $worker . '_worker' );
 		}
-		wp_unschedule_hook( 'automatewoo_midnight' );
+		foreach ( self::REMOVED_HOOKS as $hook ) {
+			wp_unschedule_hook( $hook );
+		}
 	}
 
 
@@ -159,54 +170,10 @@ class Cron {
 		foreach ( self::$workers as $worker => $schedule ) {
 			$hook = 'automatewoo_' . $worker . '_worker';
 
-			if ( 'events' === $worker && ! self::has_worker_callbacks( $hook ) ) {
-				wp_clear_scheduled_hook( $hook );
-				continue;
-			}
-
 			if ( ! wp_next_scheduled( $hook ) ) {
 				wp_schedule_event( time(), $schedule, $hook );
 			}
 		}
-	}
-
-
-	/**
-	 * Checks if a worker hook has callbacks other than the generic lock guard.
-	 *
-	 * @param string $hook Worker hook name.
-	 * @return bool
-	 */
-	private static function has_worker_callbacks( $hook ) {
-		global $wp_filter;
-
-		if ( empty( $wp_filter[ $hook ] ) || ! $wp_filter[ $hook ] instanceof \WP_Hook ) {
-			return false;
-		}
-
-		foreach ( $wp_filter[ $hook ]->callbacks as $callbacks ) {
-			foreach ( $callbacks as $callback ) {
-				if ( ! self::is_before_worker_callback( $callback['function'] ) ) {
-					return true;
-				}
-			}
-		}
-
-		return false;
-	}
-
-
-	/**
-	 * Checks if a callback is the generic worker lock guard.
-	 *
-	 * @param callable $callback Callback to check.
-	 * @return bool
-	 */
-	private static function is_before_worker_callback( $callback ) {
-		return is_array( $callback )
-			&& isset( $callback[0], $callback[1] )
-			&& __CLASS__ === $callback[0]
-			&& 'before_worker' === $callback[1];
 	}
 
 
@@ -217,11 +184,6 @@ class Cron {
 	 * @return array
 	 */
 	public static function add_schedules( $schedules ) {
-
-		$schedules['automatewoo_one_minute'] = [
-			'interval' => 60,
-			'display'  => __( 'One minute', 'automatewoo' ),
-		];
 
 		$schedules['automatewoo_two_minutes'] = [
 			'interval' => 120,

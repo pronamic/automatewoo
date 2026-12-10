@@ -3,16 +3,16 @@
  * Plugin Name: AutomateWoo
  * Plugin URI: https://automatewoo.com
  * Description: Powerful marketing automation for your WooCommerce store.
- * Version: 6.9.8
+ * Version: 6.9.9
  * Author: WooCommerce
  * Author URI: https://woocommerce.com
  * License: GPLv3
  * License URI: http://www.gnu.org/licenses/gpl-3.0
  * Text Domain: automatewoo
  * Domain Path: /languages
- * Requires at least: 7.0
+ * Requires at least: 7.1
  * Requires PHP: 7.4
- * Tested up to: 7.1
+ * Tested up to: 7.2
  * Requires Plugins: woocommerce
  * WC requires at least: 11.2
  * WC tested up to: 11.3
@@ -39,11 +39,11 @@ use Automattic\WooCommerce\Utilities\FeaturesUtil;
 defined( 'ABSPATH' ) || exit;
 
 define( 'AUTOMATEWOO_SLUG', 'automatewoo' );
-define( 'AUTOMATEWOO_VERSION', '6.9.8' ); // WRCS: DEFINED_VERSION.
+define( 'AUTOMATEWOO_VERSION', '6.9.9' ); // WRCS: DEFINED_VERSION.
 define( 'AUTOMATEWOO_FILE', __FILE__ );
 define( 'AUTOMATEWOO_PATH', __DIR__ );
 define( 'AUTOMATEWOO_MIN_PHP_VER', '7.4.0' );
-define( 'AUTOMATEWOO_MIN_WP_VER', '7.0' );
+define( 'AUTOMATEWOO_MIN_WP_VER', '7.1' );
 define( 'AUTOMATEWOO_MIN_WC_VER', '11.2' );
 
 /**

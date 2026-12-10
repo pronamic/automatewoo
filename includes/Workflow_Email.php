@@ -370,7 +370,7 @@ class Workflow_Email {
 			$allowed_html          = wp_kses_allowed_html( 'post' );
 			$allowed_html['style'] = array();
 
-			$mailer->set_content( wp_kses( $this->content, $allowed_html ) );
+			$mailer->set_content( wp_kses( $this->remove_conditional_comments( $this->content ), $allowed_html ) );
 			$mailer->set_include_automatewoo_styles( $this->include_automatewoo_styles );
 
 			if ( $tracking_enabled ) {
@@ -395,6 +395,30 @@ class Workflow_Email {
 		}
 
 		return apply_filters( 'automatewoo/workflow/mailer', $mailer, $this );
+	}
+
+	/**
+	 * Remove Outlook conditional comments before the content is sanitized.
+	 *
+	 * Since WordPress 7.2, wp_kses() escapes the markup inside comments, so Outlook could
+	 * show an Outlook-only block as text.
+	 *
+	 * An Outlook-only block (<!--[if mso]> ... <![endif]-->) is one comment, so it is removed
+	 * with its content. Content hidden only from Outlook sits between two comments
+	 * (<!--[if !mso]><!--> and <!--<![endif]-->), so only those are removed and the content
+	 * shows in every mail app.
+	 *
+	 * @since 6.9.9
+	 *
+	 * @param string $content
+	 *
+	 * @return string
+	 */
+	private function remove_conditional_comments( $content ) {
+		$content = (string) $content;
+
+		// Possessive quantifiers keep large blocks within the PCRE stack limit.
+		return preg_replace( '/<!--\s*(?:\[if[^\]]*\]>|<!\[endif\])[^-]*+(?:-(?!-!?>)[^-]*+)*+--!?>/i', '', $content ) ?? $content;
 	}
 
 
